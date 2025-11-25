@@ -33,9 +33,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-# ═══════════════════════════════════════════════════════════════
+# ═══════════════════════════════════════════════════
 # PAPKALAR YARATISH
-# ═══════════════════════════════════════════════════════════════
+# 
 
 TEMP_DIR = "temp_audio"
 HISTORY_DIR = "user_history"
