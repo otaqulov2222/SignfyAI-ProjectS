@@ -1,11 +1,11 @@
 {
   "total_users": 8,
-  "total_transcriptions": 45,
-  "total_duration": 196,
+  "total_transcriptions": 87,
+  "total_duration": 289,
   "languages": {
-    "uz": 35,
-    "ru": 4,
-    "en": 6
+    "uz": 75,
+    "ru": 5,
+    "en": 7
   },
   "users_list": [
     1983555907,

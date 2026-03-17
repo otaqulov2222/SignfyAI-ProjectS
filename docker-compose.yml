@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  bot:
+    build: .
+    container_name: signify-ai-bot
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./db:/app/db
+      - ./user_history:/app/user_history
+      - ./signify_ai.log:/app/signify_ai.log
+      - ./bot_persistence.pickle:/app/bot_persistence.pickle
+    environment:
+      - PYTHONUNBUFFERED=1

@@ -1,0 +1,13 @@
+venv/
+.env
+__pycache__/
+*.pyc
+temp_audio/
+*.log
+.git/
+.vscode/
+.gemini/
+bot_persistence.pickle
+db/*.db
+CVS
+.gitignore

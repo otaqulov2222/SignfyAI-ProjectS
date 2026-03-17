@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+db/*.db
+*.db
+signify_ai.db
+*.log
+signify_ai.log*
+bot_persistence.pickle
+
+# Audio
+temp_audio/
+user_history/
+
+# OS
+.DS_Store
+Thumbs.db
