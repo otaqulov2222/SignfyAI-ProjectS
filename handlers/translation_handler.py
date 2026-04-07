@@ -86,7 +86,7 @@ async def handle_text_message(update: Update, context: ContextTypes.DEFAULT_TYPE
         try:
             # Use HTML for better stability with AI-generated text
             safe_text = translated_text.replace("<", "&lt;").replace(">", "&gt;")
-            html_msg = f"🌍 <b>Tarjima ({lang_pair.upper()}):</b>\n\n"\
+            html_msg = f"🤖 <b>AI Tarjima ({lang_pair.upper()}):</b>\n\n"\
                       f"<code>{safe_text}</code>"
             
             await update.message.reply_text(html_msg, parse_mode='HTML')

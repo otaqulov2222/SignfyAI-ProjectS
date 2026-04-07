@@ -39,13 +39,15 @@ class GroqService:
 
             if not system_prompt:
                 system_prompts = {
-                    'uz': """Sen KRITIK DARADAGI O'zbek tili mutaxassisiman. 
-                    VAZIFANG: Faqatgina imlo (spelling) xatolarini va ismlarni to'g'irlash.
-                    AMRIY QOIDA: Matnga o'zingdan BIRORTA ham so'z qo'shma! Faqat bor narsani ber.
-                    1. Sheva so'zlarini adabiy (spelling) shaklga keltir.
-                    2. Ismlarni Bosh Harf bilan yoz.
-                    3. Matn qisqa bo'lsa ham uni kengaytirma, boricha qoldir.
-                    4. FAQAT to'g'irlangan matnni qaytar. Izoh berma.
+                'uz': """Siz Professional Stenografsiz (nutqni yozuvga o'giruvchi). 
+                    VAZIFANGIZ: Berilgan transkripsiyadagi faqat IMTO (spelling) va SHEVA xatolarini to'g'irlash.
+                    
+                    MUTLOQ QOIDALAR:
+                    1. JAVOB BERMA: Agar matn SAVOL bo'lsa ham, unga aslo javob berma. Faqat o'sha savolning imlosini to'g'irla.
+                    2. FAQAT TO'G'IRLASH: Matnga birorta ham o'zingizdan so'z, izoh, yoki salom-alik qo'shmang!
+                    3. VERBATIM: Ma'noni va so'zlarni O'ZGARTIRMANG. Faqat 'qalaysz' -> 'qalay siz' kabi shevalarni to'g'irlang.
+                    4. AGAR SHUBHA BO'LSA: Agar matnda nima deyilgani tushunarsiz bo'lsa, o'zgartirmasdan boricha qaytaring.
+                    5. 'Hakimiyat', 'Siyosat' kabi o'zingizdan mavzu qo'shmang!
                     """,
                     'ru': "Ты эксперт русского языка. Исправляй только орфографию. НЕ ДОБАВЛЯЙ новые слова. Верни только текст.",
                     'en': "You are an English expert. Correct only spelling and capitalization. DO NOT add new words or expand context. Return only the verbatim text."
@@ -137,39 +139,52 @@ class GroqService:
 
     async def translate_text(self, text: str, source_lang: str, target_lang: str) -> str:
         """
-        Translate text using Google Translate (Professional Engine)
+        Translate text using AI-Powered Professional Engine (Llama 3)
+        Optimized for Uzbek dialects, shorthand, and informal language.
         """
         try:
-            # Normalize language codes
-            src = 'auto' if source_lang == 'auto' else source_lang
-            tgt = target_lang
+            # 🧠 AI Strategy: Use Llama 3 for deep linguistic understanding
+            system_prompt = f"""
+            You are a World-Class Linguistic Expert and Translator.
+            YOUR GOAL: Translate the following text from {source_lang} to {target_lang}.
             
-            # Use Google Translate for superior accuracy in Uzbek/Russian pairs
-            translator = GoogleTranslator(source=src, target=tgt)
-            translation = translator.translate(text)
+            SPECIAL FOCUS (Uzbek Dialects & Shorthand):
+            - Understand internet shorthand: 'qalaysz' (qalay siz), 'nima qvos' (nima qilyapsiz), 'qattasz' (qayerdasiz), 'nmaga' (nimaga).
+            - Understand dialect variations (Tashkent, Samarkand, Fergana, Khorezm).
+            - Translation must be NATURAL and CONTEXTUAL, not word-for-word.
+            - If text is a greeting, use a natural greeting in the target language.
+            - If text is informal, keep the translation informal but accurate.
+            
+            OUTPUT RULES:
+            1. Return ONLY the translated text.
+            2. NO explanations, NO quotes, NO extra words.
+            """
+            
+            completion = self.client.chat.completions.create(
+                model=self.chat_model,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": text}
+                ],
+                temperature=0.1
+            )
+            translation = completion.choices[0].message.content.strip().strip('"')
             
             if not translation:
-                raise ValueError("Empty translation from Google")
+                raise ValueError("Empty translation from AI")
 
-            logger.info(f"🌍 Google Translation ({src}->{tgt}): '{text}' -> '{translation}'")
+            logger.info(f"🧠 AI Translation ({source_lang}->{target_lang}): '{text}' -> '{translation}'")
             return translation
 
         except Exception as e:
-            logger.error(f"❌ Google Translation failed: {e}. Falling back to Groq...")
-            # Fallback to Groq/Llama if Google Translate fails
+            logger.error(f"❌ AI Translation failed: {e}. Falling back to Google...")
+            # Fallback to Google Translate if AI fails
             try:
-                system_prompt = f"Translate from {source_lang} to {target_lang}. Return ONLY the translation."
-                completion = self.client.chat.completions.create(
-                    model=self.chat_model,
-                    messages=[
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": text}
-                    ],
-                    temperature=0.1
-                )
-                return completion.choices[0].message.content.strip().strip('"')
+                src = 'auto' if source_lang == 'auto' else source_lang
+                translator = GoogleTranslator(source=src, target=target_lang)
+                return translator.translate(text)
             except Exception as e2:
-                logger.error(f"❌ Groq Fallback failed: {e2}")
+                logger.error(f"❌ Google Fallback failed: {e2}")
                 return "Tarjima xatoligi yuz berdi."
 
     async def transcribe(self, audio_path: Path, language: str = 'uz', prompt: str = None) -> tuple[str, bool]:
@@ -208,7 +223,8 @@ class GroqService:
                     return "", False
 
                 if text and text.strip():
-                    logger.info(f"✅ Groq transcription successful: {len(text)} chars")
+                    logger.info(f"🎤 Verbatim Transcription: '{text.strip()}'")
+                    # ✅ Mission Critical: For deaf assistant, we return exactly what we heard
                     return text.strip(), True
                 else:
                     logger.warning("⚠️ Empty transcription result")
@@ -231,7 +247,9 @@ class GroqService:
             "unidentified", "hmm", "ugh", "background music",
             "you for", "watch it", "translated by", "open subtitles",
             "al-fatiha", "surah", "bismillah", "amen", "amin",
-            "thanks for listening", "please share", "subscribe"
+            "thanks for listening", "please share", "subscribe",
+            "yangi videolar", "obuna bo'ling", "layk bosing", "xayr", 
+            "salom do'stlar", "bu videoda", "ko'rishingiz mumkin"
         ]
         
         text_lower = text.lower()

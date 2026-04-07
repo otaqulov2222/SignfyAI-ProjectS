@@ -24,7 +24,7 @@ GROQ_MODEL = "whisper-large-v3"
 GROQ_CHAT_MODEL = "llama-3.3-70b-versatile"  # Intelligence Layer Model
 GROQ_TEMPERATURE = 0.0
 GROQ_PROMPTS = {
-    'uz': "O'zbek tilida yozing. Kontekst: Assalomu alaykum. Ismlar: Muhammad, Abdulloh, Umar, Bilol, Ali, Usmon, Zafar, Jasur, Sanjar, Shohruh, Bobur, Ulugbek, Farrukh, Anvar, Dilshod, Eldor, Sherzod, Javohir, Shahzod, Oybek, Ilhom, Rustam, Diyor, Sardor, Bekzod, Jamshid, Aziz, Malika, Fotima, Husan, Ziyoda, Otabek, Alisher, Madina, Aziza, Rayhon, Sevara, Shahlo, Gulnoza, Nargiza, Dilnoza, Feruza, Zilola, Laylo, Munisa, Nigora, Shahzoda, Durdona, Sarvinoz, Iroda. Bugun havo qanaqa? Ishlar yaxshimi? Rahmat, hammasi yaxshi. Men O'zbekistondanman. Toshkent shahri. Ob-havo ma'lumoti. Sun'iy intellekt.",
+    'uz': "O'zbekcha so'zlar: Assalomu alaykum, yaxshimisiz, nima gap, sogliqlar, ishlar, qalay, rahmat, baraka, xo'p, mayli, qattasiz, nmaga, qvos, nima, qanaqa, qayerda, qachon, kim, nega. Bu matnda sheva va qisqartma so'zlar bo'lishi mumkin. Boricha yozing.",
     'ru': "Разговор на русском языке. Примеры: Привет, Как погода сегодня? Все хорошо. Спасибо. Ташкент.",
     'en': "English conversation. Examples: Hello, How is the weather today? Everything is good. Thank you. Tashkent."
 }

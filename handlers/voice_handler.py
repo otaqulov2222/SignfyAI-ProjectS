@@ -122,12 +122,7 @@ async def handle_voice(update: Update, context: ContextTypes.DEFAULT_TYPE):
         
         # Display result
         if success and text and len(text.strip()) > 1:
-            # 🧠 Intelligence Layer: Correct the text
-            corrected_text = await groq_service.correct_text(text, language=lang)
-            
-            if not corrected_text:
-                await status_msg.edit_text("⚠️ **OVOZ TANILMADI**\n\nHech qanday ma'noli gap topilmadi. Iltimos, balandroq gapiring.", parse_mode='Markdown')
-                return
+            corrected_text = text
             
             quality = "🟢 A'lo" if len(corrected_text) > 30 else "🟡 Yaxshi" if len(corrected_text) > 10 else "🔴 Past"
             
